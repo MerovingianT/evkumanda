@@ -29,6 +29,7 @@ import com.taylan.evkumanda.ui.device.DeviceScreen
 import com.taylan.evkumanda.ui.device.ScanActionScreen
 import com.taylan.evkumanda.ui.home.HomeScreen
 import com.taylan.evkumanda.ui.manual.ManualAddScreen
+import com.taylan.evkumanda.ui.scenes.SceneEditScreen
 import com.taylan.evkumanda.ui.scenes.ScenesScreen
 import com.taylan.evkumanda.ui.settings.SettingsScreen
 import kotlin.reflect.KClass
@@ -81,7 +82,8 @@ fun EvKumandaNavHost() {
                     onOpenDevice = { id -> navController.navigate(DeviceRoute(id)) },
                 )
             }
-            composable<ScenesRoute> { ScenesScreen() }
+            composable<ScenesRoute> { ScenesScreen(onEdit = { id -> navController.navigate(SceneEditRoute(id)) }) }
+            composable<SceneEditRoute> { SceneEditScreen(onBack = { navController.popBackStack() }) }
             composable<SettingsRoute> { SettingsScreen() }
             composable<AddDeviceRoute> {
                 AddDeviceScreen(

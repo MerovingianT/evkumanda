@@ -15,6 +15,7 @@
     <!-- Senaryolar -->
     <string name="scenes_title">Senaryolar</string>
     <string name="scenes_empty">Henüz senaryo yok.</string>
+    <string name="scenes_empty_hint">Senaryo, birden çok tuşu sırayla ve aralarda bekleyerek gönderir. Örn. "Film modu": TV aç, hoparlörü aç, ses +3.</string>
 
     <!-- Ayarlar -->
     <string name="settings_title">Ayarlar</string>
@@ -171,7 +172,7 @@
     <string name="scene_done">"%1$s" çalıştırıldı</string>
     <string name="home_no_room">Oda belirtilmemiş</string>
     <string name="confirm_scene_title">"%1$s" çalıştırılsın mı?</string>
-    <string name="confirm_scene_text">Bu sahne onay gerektiren cihazlara komut gönderir: %1$s</string>
+    <string name="confirm_scene_text">Bu senaryo onay gerektiren cihazlara komut gönderir: %1$s</string>
     <string name="hold_to_send">Göndermek için basılı tutun</string>
 
     <!-- Kumanda ekranı -->
@@ -222,4 +223,27 @@
     <string name="manual_error_file">Dosya okunamadı.</string>
     <string name="manual_parse_none">Metinde geçerli sinyal bulunamadı.</string>
     <string name="manual_parse_skipped">%1$s sinyal desteklenmediği için atlandı.</string>
+    <!-- Senaryolar -->
+    <string name="scene_new">Yeni senaryo</string>
+    <string name="scene_edit">Senaryoyu düzenle</string>
+    <string name="scene_run">Çalıştır</string>
+    <string name="scene_name">Senaryo adı</string>
+    <string name="scene_name_hint">Örn. Film modu</string>
+    <string name="scene_steps_title">Adımlar</string>
+    <string name="scene_steps_empty">Henüz adım yok.</string>
+    <string name="scene_step_missing">Silinmiş tuş (atlanır)</string>
+    <string name="scene_add_step">Adım ekle</string>
+    <string name="scene_test">Dene</string>
+    <string name="scene_test_done">Senaryo denendi.</string>
+    <string name="scene_wait">Sonra bekle: %1$s</string>
+    <string name="scene_need_name">Senaryoya bir ad verin.</string>
+    <string name="scene_no_actions">Önce bir cihaz ekleyin.</string>
+    <string name="scene_delete_title">"%1$s" silinsin mi?</string>
+    <string name="scene_delete_text">Senaryo silinecek. Cihazlar ve tuşlar etkilenmez.</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
+    <plurals name="scene_steps">
+        <item quantity="one">%d adım</item>
+        <item quantity="other">%d adım</item>
+    </plurals>
 </resources>
