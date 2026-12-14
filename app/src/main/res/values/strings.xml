@@ -18,9 +18,30 @@
 
     <!-- Ayarlar -->
     <string name="settings_title">Ayarlar</string>
+    <string name="settings_ir_title">Telefon IR vericisi</string>
+    <string name="settings_ir_present">IR verici bulundu</string>
+    <string name="settings_ir_frequencies">Desteklenen frekanslar:</string>
+    <string name="settings_ir_test">IR test sinyali gönder</string>
+    <string name="settings_ir_test_hint">Telefon kamerasını telefonun üst kenarındaki IR vericiye çevir ve butona bas. Ekranda mor/beyaz bir ışık yanıp sönmeli.</string>
+    <string name="settings_ir_test_sent">Test sinyali gönderildi</string>
+    <string name="settings_transports">Taşıyıcılar</string>
+    <string name="status_ready">hazır</string>
+    <string name="status_unavailable">kullanılamaz</string>
+    <string name="status_coming_soon">yakında</string>
+    <string name="transport_broadlink">Broadlink köprü (IR + RF)</string>
+    <string name="transport_esphome">ESPHome köprü</string>
+    <string name="transport_shelly">Shelly akıllı röle</string>
 
     <!-- Cihaz ekle -->
     <string name="add_device_title">Cihaz ekle</string>
+
+    <!-- Hatalar -->
+    <string name="error_no_ir_emitter">IR verici bulunamadı. Bu telefonda kızılötesi verici yok.</string>
+    <string name="error_transport_not_found">Bu cihazın taşıyıcısı bulunamadı.</string>
+    <string name="error_transport_unavailable">Taşıyıcı şu anda kullanılamıyor.</string>
+    <string name="error_unsupported_command">Bu komut seçili taşıyıcıyla gönderilemez.</string>
+    <string name="error_unreachable">Köprüye ulaşılamadı.</string>
+    <string name="error_send_failed">Komut gönderilemedi.</string>
 
     <!-- Genel -->
     <string name="back">Geri</string>
