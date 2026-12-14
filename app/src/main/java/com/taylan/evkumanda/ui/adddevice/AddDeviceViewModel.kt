@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.taylan.evkumanda.R
 import com.taylan.evkumanda.domain.model.Device
+import com.taylan.evkumanda.domain.model.DeviceIcons
 import com.taylan.evkumanda.domain.repository.DeviceGroup
 import com.taylan.evkumanda.domain.repository.DeviceRepository
 import com.taylan.evkumanda.domain.repository.ScanCandidate
@@ -276,7 +277,8 @@ class AddDeviceViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching {
                 scan.saveDevice(
-                    Device(name = s.name.trim(), room = s.room.trim().ifEmpty { null }, icon = s.icon, transportId = transportId),
+                    Device(name = s.name.trim(), room = s.room.trim().ifEmpty { null }, icon = s.icon, transportId = transportId,
+                        requiresConfirmation = DeviceIcons.requiresConfirmationByDefault(s.icon)),
                     chosen,
                 )
             }.onSuccess { id ->

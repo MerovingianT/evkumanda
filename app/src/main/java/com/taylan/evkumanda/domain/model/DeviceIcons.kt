@@ -15,4 +15,7 @@ object DeviceIcons {
     const val OTHER = "other"
 
     val all = listOf(SPEAKER, HEATER, FAN, TV, LIGHT, PROJECTOR, AC, GARAGE, GATE, POOL, OTHER)
+
+    /** Yanlışlıkla tetiklenmesi istenmeyen cihazlar; yeni eklenirken onay varsayılan olarak açılır. */
+    fun requiresConfirmationByDefault(icon: String) = icon in setOf(GARAGE, GATE, POOL)
 }

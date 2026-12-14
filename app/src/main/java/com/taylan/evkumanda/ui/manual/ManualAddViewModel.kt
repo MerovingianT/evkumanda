@@ -247,7 +247,8 @@ class ManualAddViewModel @Inject constructor(
                     existingId
                 } else {
                     scan.saveDevice(
-                        Device(name = s.name.trim(), room = s.room.trim().ifEmpty { null }, icon = s.icon, transportId = transportId),
+                        Device(name = s.name.trim(), room = s.room.trim().ifEmpty { null }, icon = s.icon, transportId = transportId,
+                        requiresConfirmation = DeviceIcons.requiresConfirmationByDefault(s.icon)),
                         s.pending.map { ScanForDeviceUseCase.SavedButton(it.normalized, it.label, it.command) },
                     )
                 }
