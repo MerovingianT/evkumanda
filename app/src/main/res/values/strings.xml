@@ -34,6 +34,119 @@
 
     <!-- Cihaz ekle -->
     <string name="add_device_title">Cihaz ekle</string>
+    <string name="add_choose_transport">Cihaz nasıl kontrol edilecek?</string>
+    <string name="transport_phone_ir">Telefon IR</string>
+    <string name="transport_phone_ir_desc">Telefonun kızılötesi vericisiyle. Kumandası IR olan hoparlör, ısıtıcı, fan, TV için.</string>
+    <string name="status_coming_soon_long">Yakında — donanım gerekir</string>
+    <string name="add_manual">Kodu elle gir veya .ir dosyası içe aktar</string>
+    <string name="add_choose_type">Bu ne tür bir cihaz?</string>
+    <string name="add_choose_type_hint">Seçmek zorunda değilsin. Tür seçersen tarama daha kısa sürer. Marka sorulmaz.</string>
+
+    <string name="group_speaker">Hoparlör</string>
+    <string name="group_heater">Isıtıcı</string>
+    <string name="group_fan">Fan</string>
+    <string name="group_tv">TV</string>
+    <string name="group_led">LED</string>
+    <string name="group_unknown">Bilmiyorum — hepsini dene</string>
+
+    <string name="scan_instructions_title">Hazırlık</string>
+    <string name="scan_instructions_1">Cihazın fişe takılı olduğundan emin ol.</string>
+    <string name="scan_instructions_2">Telefonun üst kenarını cihaza doğrult (1–3 metre).</string>
+    <string name="scan_instructions_3">Cihaz açılır ya da kapanırsa hemen büyük DUR düğmesine bas.</string>
+    <string name="scan_speed">Tarama hızı</string>
+    <string name="speed_slow">Yavaş</string>
+    <string name="speed_normal">Normal</string>
+    <string name="speed_fast">Hızlı</string>
+    <string name="scan_total">%1$s kod denenecek (en fazla ~%2$d dk). En yaygın kodlar önce gönderilir.</string>
+    <string name="scan_start">Taramayı başlat</string>
+    <string name="scan_resume">Kaldığı yerden devam et</string>
+    <string name="scan_running">Kodlar gönderiliyor…</string>
+    <string name="scan_paused">Tarama duraklatıldı</string>
+    <string name="scan_watch_device">Cihaz açılınca veya kapanınca DUR\'a bas.</string>
+    <string name="scan_stop">DUR</string>
+    <string name="scan_pause">Duraklat</string>
+    <string name="scan_check_last">Son gönderilenleri kontrol et</string>
+    <string name="scan_restart">Baştan tara</string>
+
+    <string name="narrow_title">Hangisi olduğunu bulalım</string>
+    <string name="narrow_progress">Aday %1$d / %2$d</string>
+    <string name="narrow_hint">Kod yavaşça tekrar gönderildi. Cihaz tepki verdi mi? Emin değilsen tekrar gönder.</string>
+    <string name="narrow_resend">Bu kodu tekrar gönder</string>
+    <string name="narrow_question">Bu mu?</string>
+    <string name="yes">Evet</string>
+    <string name="no">Hayır</string>
+
+    <string name="not_found_title">Cihaz bulunamadı</string>
+    <string name="not_found_rf_hint">Bu cihazın kumandası IR olmayabilir. Kumandanın ucuna telefon kamerasıyla bakıp tuşa bas; ışık yanıp sönmüyorsa RF\'dir ve köprü gerekir.</string>
+
+    <string name="buttons_title">Cihaz bulundu!</string>
+    <string name="buttons_hint">Aynı kumanda ailesindeki tuşlar aşağıda. Her birini \"Dene\" ile gönder; çalışanları ✓ ile işaretle. Çalışmazsa ✗ başka bir kod dener.</string>
+    <string name="button_try">Dene</string>
+    <string name="button_works">Çalışıyor</string>
+    <string name="button_fails">Çalışmadı</string>
+    <string name="button_option">Seçenek %1$d / %2$d</string>
+    <string name="button_mark_works">Çalışıyor olarak işaretle</string>
+    <string name="button_mark_fails">Çalışmadı, başka kod dene</string>
+    <string name="buttons_continue">Devam (%1$d tuş)</string>
+
+    <string name="save_title">Cihaza bir isim ver</string>
+    <string name="field_name">İsim</string>
+    <string name="field_name_hint">ör. Salon hoparlörü</string>
+    <string name="field_room">Oda (isteğe bağlı)</string>
+    <string name="field_room_hint">ör. Salon</string>
+    <string name="field_icon">İkon</string>
+    <string name="save">Kaydet</string>
+
+    <string name="icon_speaker">Hoparlör</string>
+    <string name="icon_heater">Isıtıcı</string>
+    <string name="icon_fan">Fan</string>
+    <string name="icon_tv">TV</string>
+    <string name="icon_light">Işık</string>
+    <string name="icon_projector">Projeksiyon</string>
+    <string name="icon_ac">Klima</string>
+    <string name="icon_garage">Garaj</string>
+    <string name="icon_gate">Turnike</string>
+    <string name="icon_pool">Havuz</string>
+    <string name="icon_other">Diğer</string>
+
+    <!-- Tuş adları -->
+    <string name="btn_power">Aç/Kapa</string>
+    <string name="btn_power_on">Aç</string>
+    <string name="btn_power_off">Kapat</string>
+    <string name="btn_vol_up">Ses +</string>
+    <string name="btn_vol_down">Ses −</string>
+    <string name="btn_mute">Sessiz</string>
+    <string name="btn_input">Kaynak</string>
+    <string name="btn_mode">Mod</string>
+    <string name="btn_temp_up">Sıcaklık +</string>
+    <string name="btn_temp_down">Sıcaklık −</string>
+    <string name="btn_fan">Fan hızı</string>
+    <string name="btn_fan_up">Fan +</string>
+    <string name="btn_fan_down">Fan −</string>
+    <string name="btn_timer">Zamanlayıcı</string>
+    <string name="btn_osc">Salınım</string>
+    <string name="btn_play_pause">Oynat/Duraklat</string>
+    <string name="btn_play">Oynat</string>
+    <string name="btn_pause">Duraklat</string>
+    <string name="btn_stop">Durdur</string>
+    <string name="btn_next">Sonraki</string>
+    <string name="btn_prev">Önceki</string>
+    <string name="btn_ch_up">Kanal +</string>
+    <string name="btn_ch_down">Kanal −</string>
+    <string name="btn_bluetooth">Bluetooth</string>
+    <string name="btn_sleep">Uyku</string>
+    <string name="btn_bright_up">Parlaklık +</string>
+    <string name="btn_bright_down">Parlaklık −</string>
+    <string name="btn_bass_up">Bas +</string>
+    <string name="btn_bass_down">Bas −</string>
+    <string name="btn_up">Yukarı</string>
+    <string name="btn_down">Aşağı</string>
+    <string name="btn_left">Sol</string>
+    <string name="btn_right">Sağ</string>
+    <string name="btn_ok">Tamam</string>
+    <string name="btn_menu">Menü</string>
+    <string name="btn_back">Geri</string>
+    <string name="btn_home">Ana menü</string>
 
     <!-- Hatalar -->
     <string name="error_no_ir_emitter">IR verici bulunamadı. Bu telefonda kızılötesi verici yok.</string>

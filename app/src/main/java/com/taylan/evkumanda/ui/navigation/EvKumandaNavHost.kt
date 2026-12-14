@@ -82,8 +82,15 @@ fun EvKumandaNavHost() {
             composable<ScenesRoute> { ScenesScreen() }
             composable<SettingsRoute> { SettingsScreen() }
             composable<AddDeviceRoute> {
-                AddDeviceScreen(onBack = { navController.popBackStack() })
+                AddDeviceScreen(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { id ->
+                        navController.navigate(DeviceRoute(id)) { popUpTo<AddDeviceRoute> { inclusive = true } }
+                    },
+                    onManualAdd = { navController.navigate(ManualAddRoute()) },
+                )
             }
+            composable<ManualAddRoute> { navController.popBackStack() }
             composable<DeviceRoute> { entry ->
                 val route = entry.toRoute<DeviceRoute>()
                 DeviceScreen(deviceId = route.deviceId, onBack = { navController.popBackStack() })
