@@ -33,6 +33,10 @@ class PrefsSettingsRepository @Inject constructor(
         if (actionId == null) remove(KEY_TILE) else putLong(KEY_TILE, actionId)
     }
 
+    override suspend fun setWidgetActionIds(actionIds: List<Long>) = update {
+        putString(KEY_WIDGET, actionIds.take(MAX_WIDGET_ACTIONS).joinToString(","))
+    }
+
     private fun update(block: SharedPreferences.Editor.() -> Unit) {
         prefs.edit(commit = true, action = block)
         state.value = read()
@@ -42,11 +46,14 @@ class PrefsSettingsRepository @Inject constructor(
         scanSpeed = prefs.getString(KEY_SPEED, null)?.let { runCatching { ScanSpeed.valueOf(it) }.getOrNull() } ?: ScanSpeed.NORMAL,
         hapticsEnabled = prefs.getBoolean(KEY_HAPTICS, true),
         tileActionId = if (prefs.contains(KEY_TILE)) prefs.getLong(KEY_TILE, 0) else null,
+        widgetActionIds = prefs.getString(KEY_WIDGET, null).orEmpty().split(',').mapNotNull { it.toLongOrNull() },
     )
 
-    private companion object {
-        const val KEY_SPEED = "scan_speed"
-        const val KEY_HAPTICS = "haptics"
-        const val KEY_TILE = "tile_action"
+    companion object {
+        const val MAX_WIDGET_ACTIONS = 4
+        private const val KEY_WIDGET = "widget_actions"
+        private const val KEY_SPEED = "scan_speed"
+        private const val KEY_HAPTICS = "haptics"
+        private const val KEY_TILE = "tile_action"
     }
 }

@@ -83,6 +83,8 @@ data class AppSettings(
     val hapticsEnabled: Boolean = true,
     /** Hızlı Ayarlar kutucuğunun gönderdiği eylem */
     val tileActionId: Long? = null,
+    /** Ana ekran widget'ında gösterilen eylemler (en fazla 4) */
+    val widgetActionIds: List<Long> = emptyList(),
 )
 
 interface SettingsRepository {
@@ -91,4 +93,5 @@ interface SettingsRepository {
     suspend fun setScanSpeed(speed: ScanSpeed)
     suspend fun setHapticsEnabled(enabled: Boolean)
     suspend fun setTileActionId(actionId: Long?)
+    suspend fun setWidgetActionIds(actionIds: List<Long>)
 }

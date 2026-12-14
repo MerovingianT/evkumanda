@@ -267,4 +267,20 @@
     <string name="about_irdb">IR kod veritabanı: Flipper-IRDB (CC0), sürüm %1$s</string>
     <string name="settings_licenses">Lisanslar</string>
     <string name="licenses_text">Flipper-IRDB (github.com/Lucaslhm/Flipper-IRDB)\nCC0 1.0 Universal — kamu malı. Uygulamadaki IR kod veritabanı bu kaynaktan üretilmiştir.\n\nFlipper Zero firmware (GPL-3.0)\nKod kopyalanmamıştır; yalnızca IR protokol zamanlamaları Flipper .ir dosyalarıyla uyumluluk için referans alınmıştır.\n\nAndroidX (Compose, Room, Navigation, Lifecycle, Glance), Dagger/Hilt, Kotlin, kotlinx.coroutines, kotlinx.serialization — Apache License 2.0.</string>
+    <!-- Kutucuk, widget, kısayollar -->
+    <string name="tile_label">Ev Kumandası</string>
+    <string name="tile_not_set">Ayarlar\'dan eylem seçin</string>
+    <string name="widget_label">Ev Kumandası tuşları</string>
+    <string name="widget_description">Seçtiğiniz 2–4 tuşu ana ekrandan gönderin</string>
+    <string name="widget_empty">Ayarlar → Kısayollar\'dan widget tuşlarını seçin</string>
+    <string name="widget_missing">Bu tuş artık yok. Widget tuşlarını yeniden seçin.</string>
+    <string name="shortcut_run_scene">"%1$s" senaryosunu çalıştır</string>
+    <string name="shortcut_scene_missing">Senaryo bulunamadı.</string>
+    <string name="settings_shortcuts">Kısayollar</string>
+    <string name="settings_shortcuts_desc">Onay gerektiren cihazların tuşları burada seçilemez. Senaryolar, uygulama simgesine uzun basınca kısayol olarak çıkar.</string>
+    <string name="settings_tile_action">Hızlı Ayarlar kutucuğu</string>
+    <string name="settings_widget_actions">Ana ekran widget\'ı (en fazla 4)</string>
+    <string name="settings_not_selected">Seçilmedi</string>
+    <string name="settings_choose">Seç</string>
+    <string name="settings_clear">Temizle</string>
 </resources>

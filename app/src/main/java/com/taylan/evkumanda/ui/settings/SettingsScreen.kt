@@ -29,6 +29,14 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.RadioButton
+import com.taylan.evkumanda.data.repository.PrefsSettingsRepository
+import com.taylan.evkumanda.domain.model.DeviceWithActions
 import com.taylan.evkumanda.domain.repository.AppSettings
 import com.taylan.evkumanda.domain.repository.ScanSpeed
 import java.text.SimpleDateFormat
@@ -59,6 +67,8 @@ import com.taylan.evkumanda.ui.common.userMessageRes
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val selectable by viewModel.selectableDevices.collectAsStateWithLifecycle()
+    var picker by remember { mutableStateOf<PickerMode?>(null) }
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
     var showLicenses by remember { mutableStateOf(false) }
@@ -103,6 +113,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                 },
                 onImport = { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
             )
+            ShortcutsSection(settings, selectable, onPick = { picker = it }, onClearTile = { viewModel.setTileAction(null) })
             TransportsSection(state.transports)
             AboutSection(state, onLicenses = { showLicenses = true })
         }
@@ -124,6 +135,19 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             },
         )
     }
+    picker?.let { mode ->
+        ActionPickerDialog(
+            devices = selectable,
+            initial = if (mode == PickerMode.TILE) listOfNotNull(settings.tileActionId) else settings.widgetActionIds,
+            max = if (mode == PickerMode.TILE) 1 else PrefsSettingsRepository.MAX_WIDGET_ACTIONS,
+            title = stringResource(if (mode == PickerMode.TILE) R.string.settings_tile_action else R.string.settings_widget_actions),
+            onDone = { ids ->
+                if (mode == PickerMode.TILE) viewModel.setTileAction(ids.firstOrNull()) else viewModel.setWidgetActions(ids)
+                picker = null
+            },
+            onDismiss = { picker = null },
+        )
+    }
     if (showLicenses) {
         AlertDialog(
             onDismissRequest = { showLicenses = false },
@@ -138,6 +162,93 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
             confirmButton = { TextButton(onClick = { showLicenses = false }) { Text(stringResource(R.string.ok)) } },
         )
     }
+}
+
+private enum class PickerMode { TILE, WIDGET }
+
+@Composable
+private fun ShortcutsSection(
+    settings: AppSettings,
+    devices: List<DeviceWithActions>,
+    onPick: (PickerMode) -> Unit,
+    onClearTile: () -> Unit,
+) {
+    val labels = devices.flatMap { d -> d.actions.map { it.id to "${it.label} (${d.device.name})" } }.toMap()
+    val none = stringResource(R.string.settings_not_selected)
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionTitle(stringResource(R.string.settings_shortcuts))
+            Text(stringResource(R.string.settings_shortcuts_desc), style = MaterialTheme.typography.bodySmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_tile_action))
+                    Text(settings.tileActionId?.let { labels[it] } ?: none, style = MaterialTheme.typography.bodySmall)
+                }
+                if (settings.tileActionId != null) TextButton(onClick = onClearTile) { Text(stringResource(R.string.settings_clear)) }
+                TextButton(onClick = { onPick(PickerMode.TILE) }, enabled = devices.isNotEmpty()) { Text(stringResource(R.string.settings_choose)) }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_widget_actions))
+                    Text(
+                        settings.widgetActionIds.mapNotNull { labels[it] }.joinToString(", ").ifEmpty { none },
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                TextButton(onClick = { onPick(PickerMode.WIDGET) }, enabled = devices.isNotEmpty()) { Text(stringResource(R.string.settings_choose)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionPickerDialog(
+    devices: List<DeviceWithActions>,
+    initial: List<Long>,
+    max: Int,
+    title: String,
+    onDone: (List<Long>) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var selected by remember { mutableStateOf(initial.filter { id -> devices.any { d -> d.actions.any { it.id == id } } }) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            LazyColumn(Modifier.heightIn(max = 460.dp)) {
+                devices.forEach { d ->
+                    item(key = "d" + d.device.id) {
+                        Text(
+                            d.device.name,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+                        )
+                    }
+                    items(d.actions, key = { "a" + it.id }) { a ->
+                        val checked = a.id in selected
+                        Row(
+                            Modifier.fillMaxWidth().clickable {
+                                selected = when {
+                                    checked -> selected - a.id
+                                    max == 1 -> listOf(a.id)
+                                    selected.size < max -> selected + a.id
+                                    else -> selected
+                                }
+                            },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (max == 1) RadioButton(selected = checked, onClick = null) else Checkbox(checked = checked, onCheckedChange = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(a.label, Modifier.padding(vertical = 12.dp))
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onDone(selected) }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable

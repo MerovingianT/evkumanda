@@ -10,7 +10,9 @@ import com.taylan.evkumanda.data.backup.BackupManager
 import com.taylan.evkumanda.data.backup.ImportResult
 import com.taylan.evkumanda.di.IoDispatcher
 import com.taylan.evkumanda.domain.model.Command
+import com.taylan.evkumanda.domain.model.DeviceWithActions
 import com.taylan.evkumanda.domain.repository.AppSettings
+import com.taylan.evkumanda.domain.repository.DeviceRepository
 import com.taylan.evkumanda.domain.repository.IrCodeRepository
 import com.taylan.evkumanda.domain.repository.ScanSpeed
 import com.taylan.evkumanda.domain.repository.SettingsRepository
@@ -22,6 +24,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -71,12 +74,26 @@ class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val backup: BackupManager,
     private val irCodes: IrCodeRepository,
+    devices: DeviceRepository,
     @ApplicationContext private val context: Context,
     @IoDispatcher private val io: CoroutineDispatcher,
 ) : ViewModel() {
 
     val settings: StateFlow<AppSettings> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
+
+    /** Kutucuk/widget için seçilebilen eylemler: onay gerektirmeyen cihazlarınkiler. */
+    val selectableDevices: StateFlow<List<DeviceWithActions>> = devices.observeDevices()
+        .map { list -> list.filter { !it.device.requiresConfirmation && it.actions.isNotEmpty() } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setTileAction(actionId: Long?) {
+        viewModelScope.launch { settingsRepository.setTileActionId(actionId) }
+    }
+
+    fun setWidgetActions(actionIds: List<Long>) {
+        viewModelScope.launch { settingsRepository.setWidgetActionIds(actionIds) }
+    }
 
     private val _state = MutableStateFlow(SettingsState())
     val state: StateFlow<SettingsState> = _state.asStateFlow()
