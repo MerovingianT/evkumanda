@@ -246,4 +246,25 @@
         <item quantity="one">%d adım</item>
         <item quantity="other">%d adım</item>
     </plurals>
+    <!-- Ayarlar: tercihler, yedek, hakkında -->
+    <string name="settings_preferences">Tercihler</string>
+    <string name="settings_scan_speed">Varsayılan tarama hızı</string>
+    <string name="settings_haptics">Titreşim</string>
+    <string name="settings_haptics_desc">Her tuşa basışta kısa titreşim</string>
+    <string name="settings_backup">Yedekleme</string>
+    <string name="settings_backup_desc">Cihazlar, tuşlar ve senaryolar bir JSON dosyasına aktarılır. Başka bir telefonda içe aktararak geri yükleyebilirsiniz.</string>
+    <string name="backup_export">Dışa aktar</string>
+    <string name="backup_import">İçe aktar</string>
+    <string name="backup_exported">Dışa aktarıldı: %1$d cihaz, %2$d senaryo</string>
+    <string name="backup_imported">İçe aktarıldı: %1$d cihaz, %2$d tuş, %3$d senaryo</string>
+    <string name="backup_error">Yedekleme işlemi başarısız: %1$s</string>
+    <string name="backup_import_title">Yedek içe aktarılsın mı?</string>
+    <string name="backup_import_text">Dosyada %1$d cihaz ve %2$d senaryo var. Mevcutlara eklensin mi, yoksa mevcutların yerini mi alsın?</string>
+    <string name="backup_import_merge">Mevcutlara ekle</string>
+    <string name="backup_import_replace">Mevcutları sil ve değiştir</string>
+    <string name="settings_about">Hakkında</string>
+    <string name="about_text">Ev Kumandası %1$s\nTelefonun IR vericisiyle evdeki cihazları kontrol eder. İnternet kullanmaz; hiçbir veri telefondan çıkmaz.</string>
+    <string name="about_irdb">IR kod veritabanı: Flipper-IRDB (CC0), sürüm %1$s</string>
+    <string name="settings_licenses">Lisanslar</string>
+    <string name="licenses_text">Flipper-IRDB (github.com/Lucaslhm/Flipper-IRDB)\nCC0 1.0 Universal — kamu malı. Uygulamadaki IR kod veritabanı bu kaynaktan üretilmiştir.\n\nFlipper Zero firmware (GPL-3.0)\nKod kopyalanmamıştır; yalnızca IR protokol zamanlamaları Flipper .ir dosyalarıyla uyumluluk için referans alınmıştır.\n\nAndroidX (Compose, Room, Navigation, Lifecycle, Glance), Dagger/Hilt, Kotlin, kotlinx.coroutines, kotlinx.serialization — Apache License 2.0.</string>
 </resources>
