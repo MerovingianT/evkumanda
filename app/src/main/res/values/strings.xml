@@ -158,4 +158,42 @@
 
     <!-- Genel -->
     <string name="back">Geri</string>
+    <string name="add">Ekle</string>
+    <string name="confirm">Onayla</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="ok">Tamam</string>
+    <string name="done">Bitti</string>
+    <string name="delete">Sil</string>
+    <string name="more">Diğer</string>
+    <string name="rename">Yeniden adlandır</string>
+
+    <!-- Ana ekran / sahneler -->
+    <string name="scene_done">"%1$s" çalıştırıldı</string>
+    <string name="home_no_room">Oda belirtilmemiş</string>
+    <string name="confirm_scene_title">"%1$s" çalıştırılsın mı?</string>
+    <string name="confirm_scene_text">Bu sahne onay gerektiren cihazlara komut gönderir: %1$s</string>
+    <string name="hold_to_send">Göndermek için basılı tutun</string>
+
+    <!-- Kumanda ekranı -->
+    <string name="edit_buttons">Tuşları düzenle</string>
+    <string name="device_edit">Cihazı düzenle</string>
+    <string name="device_delete">Cihazı sil</string>
+    <string name="device_delete_title">"%1$s" silinsin mi?</string>
+    <string name="device_delete_text">Cihaz ve tüm tuşları silinecek. Bu işlem geri alınamaz.</string>
+    <string name="device_no_actions">Bu cihazda henüz tuş yok. Düzenle\'ye dokunup tuş ekleyin.</string>
+    <string name="add_button">Tuş ekle</string>
+    <string name="edit_hint">Sırayı değiştirmek için tutamaktan sürükleyin.</string>
+    <string name="drag_to_reorder">Sürükleyerek sırala</string>
+    <string name="pin_to_home">Ana ekrana sabitle</string>
+    <string name="repeat_while_held">Basılı tutunca tekrarla</string>
+    <string name="add_button_scan">Tarama ile</string>
+    <string name="add_button_manual">Elle</string>
+    <string name="add_button_scan_title">Tarama ile tuş ekle</string>
+    <string name="add_button_scan_hint">Bu cihazın kod ailesindeki diğer tuşlar. "Dene" ile gönderin, çalışanı ekleyin.</string>
+    <string name="add_button_scan_empty">Bu cihaz için veritabanında ek tuş bulunamadı. Tuşu elle ekleyebilirsiniz.</string>
+    <string name="delete_button_title">"%1$s" silinsin mi?</string>
+    <string name="delete_button_text">Bu tuş kalıcı olarak silinecek.</string>
+    <string name="pin_limit">Ana ekrana en fazla 3 tuş sabitlenebilir.</string>
+    <string name="requires_confirmation">Onay iste</string>
+    <string name="requires_confirmation_desc">Tuşlar basılı tutulunca gönderilir; sahnelerde onay sorulur (ör. ısıtıcı).</string>
 </resources>

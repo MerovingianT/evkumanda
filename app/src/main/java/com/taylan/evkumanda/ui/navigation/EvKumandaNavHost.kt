@@ -26,6 +26,7 @@ import androidx.navigation.toRoute
 import com.taylan.evkumanda.R
 import com.taylan.evkumanda.ui.adddevice.AddDeviceScreen
 import com.taylan.evkumanda.ui.device.DeviceScreen
+import com.taylan.evkumanda.ui.device.ScanActionScreen
 import com.taylan.evkumanda.ui.home.HomeScreen
 import com.taylan.evkumanda.ui.scenes.ScenesScreen
 import com.taylan.evkumanda.ui.settings.SettingsScreen
@@ -91,9 +92,21 @@ fun EvKumandaNavHost() {
                 )
             }
             composable<ManualAddRoute> { navController.popBackStack() }
-            composable<DeviceRoute> { entry ->
-                val route = entry.toRoute<DeviceRoute>()
-                DeviceScreen(deviceId = route.deviceId, onBack = { navController.popBackStack() })
+            composable<DeviceRoute> {
+                DeviceScreen(
+                    onBack = { navController.popBackStack() },
+                    onScanAction = { id -> navController.navigate(ScanActionRoute(id)) },
+                    onManualAction = { id -> navController.navigate(ManualAddRoute(id)) },
+                )
+            }
+            composable<ScanActionRoute> { entry ->
+                val route = entry.toRoute<ScanActionRoute>()
+                ScanActionScreen(
+                    onBack = { navController.popBackStack() },
+                    onManual = {
+                        navController.navigate(ManualAddRoute(route.deviceId)) { popUpTo<ScanActionRoute> { inclusive = true } }
+                    },
+                )
             }
         }
     }
