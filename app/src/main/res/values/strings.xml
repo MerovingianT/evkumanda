@@ -196,4 +196,30 @@
     <string name="pin_limit">Ana ekrana en fazla 3 tuş sabitlenebilir.</string>
     <string name="requires_confirmation">Onay iste</string>
     <string name="requires_confirmation_desc">Tuşlar basılı tutulunca gönderilir; sahnelerde onay sorulur (ör. ısıtıcı).</string>
+    <!-- Elle ekleme -->
+    <string name="manual_title_new">Elle cihaz ekle</string>
+    <string name="manual_title_existing">Tuş ekle: %1$s</string>
+    <string name="manual_mode_protocol">Protokol</string>
+    <string name="manual_mode_flipper">Flipper .ir</string>
+    <string name="manual_mode_pronto">Pronto</string>
+    <string name="manual_protocol">Protokol: %1$s</string>
+    <string name="manual_address">Adres</string>
+    <string name="manual_command">Komut</string>
+    <string name="manual_hex_note">Değerler onaltılıktır; anlamları Flipper Zero ile aynıdır (ör. NEC adres 04, komut 08).</string>
+    <string name="manual_label">Tuş adı (ör. Güç, Ses +)</string>
+    <string name="manual_add_to_list">Listeye ekle</string>
+    <string name="manual_pronto_hint">Pronto Hex (0000 006D …)</string>
+    <string name="manual_flipper_hint">Flipper .ir metnini yapıştırın</string>
+    <string name="manual_import_file">.ir dosyası seç</string>
+    <string name="manual_parse">Çözümle</string>
+    <string name="manual_add_selected">Seçilenleri listeye ekle</string>
+    <string name="manual_pending">Eklenecek tuşlar (%1$d)</string>
+    <string name="manual_pending_empty">Henüz tuş yok. Yukarıdan deneyip listeye ekleyin.</string>
+    <string name="manual_error_hex">Adres ve komut onaltılık sayı olmalı.</string>
+    <string name="manual_error_pronto">Pronto kodu okunamadı: %1$s</string>
+    <string name="manual_error_label">Tuşa bir ad verin.</string>
+    <string name="manual_error_name">Cihaza bir ad verin.</string>
+    <string name="manual_error_file">Dosya okunamadı.</string>
+    <string name="manual_parse_none">Metinde geçerli sinyal bulunamadı.</string>
+    <string name="manual_parse_skipped">%1$s sinyal desteklenmediği için atlandı.</string>
 </resources>

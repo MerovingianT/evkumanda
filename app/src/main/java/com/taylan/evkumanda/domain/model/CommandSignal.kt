@@ -10,3 +10,9 @@ fun Command.signalKey(): String? = when (this) {
         ?: IrRawDecoder.rawSignature(frequencyHz, pattern)
     else -> null
 }
+
+/** Flipper `.ir` sinyalini uygulama komutuna çevirir. */
+fun com.taylan.evkumanda.ir.parser.IrSignal.toCommand(): Command = when (this) {
+    is com.taylan.evkumanda.ir.parser.IrSignal.Parsed -> Command.IrProtocol(protocol, address, command)
+    is com.taylan.evkumanda.ir.parser.IrSignal.Raw -> Command.IrRaw(frequencyHz, pattern)
+}
