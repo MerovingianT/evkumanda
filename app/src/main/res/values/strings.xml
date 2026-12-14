@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ev Kumandası</string>
+
+    <!-- Navigasyon -->
+    <string name="nav_home">Ana sayfa</string>
+    <string name="nav_scenes">Senaryolar</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Ana ekran -->
+    <string name="home_title">Cihazlarım</string>
+    <string name="home_empty">Henüz cihaz yok. Eklemek için + düğmesine bas.</string>
+    <string name="home_add_device">Cihaz ekle</string>
+
+    <!-- Senaryolar -->
+    <string name="scenes_title">Senaryolar</string>
+    <string name="scenes_empty">Henüz senaryo yok.</string>
+
+    <!-- Ayarlar -->
+    <string name="settings_title">Ayarlar</string>
+
+    <!-- Cihaz ekle -->
+    <string name="add_device_title">Cihaz ekle</string>
+
+    <!-- Genel -->
+    <string name="back">Geri</string>
+</resources>

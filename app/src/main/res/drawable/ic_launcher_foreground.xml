@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kumanda gövdesi + üstte IR dalgaları -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M44,46 h20 a4,4 0 0 1 4,4 v28 a4,4 0 0 1 -4,4 h-20 a4,4 0 0 1 -4,-4 v-28 a4,4 0 0 1 4,-4z" />
+    <path android:fillColor="#2B5EA7" android:pathData="M54,52 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#2B5EA7" android:pathData="M47,63 h4 v4 h-4z M57,63 h4 v4 h-4z M47,71 h4 v4 h-4z M57,71 h4 v4 h-4z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M46,38 q8,-6 16,0 M41,32 q13,-10 26,0" />
+</vector>
